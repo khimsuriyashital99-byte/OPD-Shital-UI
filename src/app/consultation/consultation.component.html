@@ -1,0 +1,45 @@
+<div class="container mt-4">
+    <h3>Consultation Summary</h3>
+
+    <form [formGroup]="consultationForm" (ngSubmit)="submit()" class="card p-3 mb-4">
+        <h5>Complete Consultation</h5>
+
+        <select class="form-control mb-2" formControlName="appointmentId">
+            <option [ngValue]="null">Select booked appointment</option>
+            <option *ngFor="let appointment of appointments" [ngValue]="appointment.id">
+                {{ appointment.patient?.name }} • {{ appointment.doctorName }} • {{ appointment.appointmentTime |
+                date:'short' }}
+            </option>
+        </select>
+
+        <input class="form-control mb-2" placeholder="Blood Pressure" formControlName="bloodPressure">
+        <input class="form-control mb-2" placeholder="Temperature" formControlName="temperature">
+        <textarea class="form-control mb-2" placeholder="Notes" formControlName="notes"></textarea>
+
+        <button type="submit" class="btn btn-primary">Save Consultation</button>
+        <div *ngIf="alert" class="alert alert-success mt-2">{{ alert }}</div>
+    </form>
+
+    <div class="card p-3">
+        <h5>Completed Consultations</h5>
+        <table class="table table-bordered mt-2">
+            <tr>
+                <th>Patient</th>
+                <th>Doctor</th>
+                <th>BP</th>
+                <th>Temperature</th>
+                <th>Notes</th>
+                <th>Status</th>
+            </tr>
+            <tr *ngFor="let consultation of consultations">
+                <td>{{ consultation.appointment?.patient?.name }}</td>
+                <td>{{ consultation.appointment?.doctorName }}</td>
+                <td>{{ consultation.bloodPressure }}</td>
+                <td>{{ consultation.temperature }}</td>
+                <td>{{ consultation.notes }}</td>
+                <td>{{ consultation.completed ? 'Completed' : 'Pending' }}</td>
+            </tr>
+        </table>
+        <div *ngIf="consultations.length === 0" class="text-muted">No completed consultations yet.</div>
+    </div>
+</div>

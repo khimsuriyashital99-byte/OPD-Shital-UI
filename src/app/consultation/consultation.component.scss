@@ -1,0 +1,93 @@
+.page {
+  padding: 24px;
+}
+
+.page-header h1 {
+  margin: 0 0 8px;
+}
+
+.page-header p {
+  margin: 0 0 24px;
+  color: #555;
+}
+
+.panel {
+  display: grid;
+  gap: 24px;
+}
+
+.horizontal {
+  grid-template-columns: minmax(280px, 320px) 1fr;
+}
+
+.card {
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
+}
+
+.form-card label {
+  display: block;
+  margin-bottom: 16px;
+  font-size: 0.95rem;
+}
+
+.form-card input,
+.form-card select,
+.form-card textarea {
+  width: 100%;
+  margin-top: 8px;
+  padding: 10px 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  font: inherit;
+}
+
+button.primary {
+  margin-top: 12px;
+  padding: 12px 16px;
+  border: none;
+  border-radius: 8px;
+  background: #2563eb;
+  color: white;
+  cursor: pointer;
+}
+
+.success {
+  margin-top: 12px;
+  color: #166534;
+}
+
+.list-card h2 {
+  margin-top: 0;
+}
+
+.record-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  align-items: flex-start;
+  padding: 14px 0;
+  border-top: 1px solid #f3f4f6;
+}
+
+.record-row:first-child {
+  border-top: none;
+}
+
+.record-row p {
+  margin: 6px 0 0;
+  color: #6b7280;
+}
+
+.meta {
+  color: #374151;
+  font-size: 0.92rem;
+}
+
+.empty-state {
+  color: #6b7280;
+  padding: 14px 0;
+}

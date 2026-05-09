@@ -1,0 +1,25 @@
+<div class="container mt-4">
+    <h3>Patient Registration</h3>
+    <input class="form-control mb-2" placeholder="Name" [(ngModel)]="patient.name">
+    <select class="form-control mb-2" [(ngModel)]="patient.gender">
+        <option *ngFor="let gender of genders" [value]="gender">{{ gender }}</option>
+    </select>
+    <input class="form-control mb-2" placeholder="Age" [(ngModel)]="patient.age">
+    <input class="form-control mb-2" placeholder="Phone" [(ngModel)]="patient.phone">
+    <button class="btn btn-primary" (click)="savePatient()">Save</button>
+    <hr>
+    <table class="table table-bordered">
+        <tr>
+            <th>Name</th>
+            <th>Gender</th>
+            <th>Age</th>
+            <th>Phone</th>
+        </tr>
+        <tr *ngFor="let p of patients">
+            <td>{{p.name}}</td>
+            <td>{{p.gender}}</td>
+            <td>{{p.age}}</td>
+            <td>{{p.phone}}</td>
+        </tr>
+    </table>
+</div>

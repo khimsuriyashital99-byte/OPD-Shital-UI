@@ -1,0 +1,39 @@
+<div class="container mt-4">
+    <h3>Appointment Booking</h3>
+
+    <div>
+        <h5>Patient</h5>
+        <select class="form-control mb-2" [(ngModel)]="appointment.patient">
+            <option [ngValue]="null">Select patient</option>
+            <option *ngFor="let p of patients" [ngValue]="p">{{ p.name }} ({{ p.phone }})</option>
+        </select>
+    </div>
+
+    <div>
+        <h5>Doctor</h5>
+        <select class="form-control mb-2" [(ngModel)]="appointment.doctorName">
+            <option value="">Select doctor</option>
+            <option *ngFor="let doctor of doctors" [value]="doctor">{{ doctor }}</option>
+        </select>
+    </div>
+
+    <input class="form-control mb-2" type="datetime-local" [(ngModel)]="appointment.appointmentTime">
+    <button class="btn btn-primary" (click)="saveAppointment()">Book Appointment</button>
+
+    <hr>
+    <h5>All Appointments</h5>
+    <table class="table table-bordered">
+        <tr>
+            <th>Patient Name</th>
+            <th>Doctor Name</th>
+            <th>Appointment Time</th>
+            <th>Status</th>
+        </tr>
+        <tr *ngFor="let a of appointments">
+            <td>{{a.patient.name}}</td>
+            <td>{{a.doctorName}}</td>
+            <td>{{a.appointmentTime}}</td>
+            <td>{{a.status}}</td>
+        </tr>
+    </table>
+</div>
